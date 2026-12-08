@@ -2,7 +2,7 @@
 
 ACH2026 Redes de Computadores (EACH/USP). Grupo: Gabriel Trigueiro Melo (15511832),
 Ana Vitória Chaves Viana (12733869), Diogo dos Santos da Rocha (13673281).
-Prazo improrrogável: 07/12/2026. Meta interna: 23/11/2026.
+Prazo: 09/12/2026 (prorrogado; era 07/12/2026). Meta interna: 23/11/2026.
 Enunciado: `ep2_export/enunciado_trabalho_redes.pdf`. Leia antes de qualquer tarefa de escrita.
 
 ## Entrega: um PDF (`entrega/entrega.pdf`)

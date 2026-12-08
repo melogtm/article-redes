@@ -5,7 +5,7 @@ com uso obrigatório de IA generativa, sobre lookup de rota por LPM: TCAM contra
 nos eixos velocidade, memória, custo de atualização e energia.
 
 Grupo: Gabriel Trigueiro Melo (15511832), Ana Vitória Chaves Viana (12733869) e Diogo dos Santos da Rocha (13673281).
-Prazo: 07/12/2026.
+Prazo: 09/12/2026.
 
 ## Entrega
 
