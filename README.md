@@ -40,6 +40,10 @@ cd artigo  && latexmk -pdf artigo.tex        # conferir: pdfinfo artigo.pdf (8 a
 cd entrega && latexmk -lualatex entrega.tex
 ```
 
+Cada push na `main` compila os dois PDFs no GitHub Actions (`.github/workflows/entrega.yml`) e publica o resultado
+na release `entrega-latest`: [entrega.pdf](https://github.com/melogtm/article-redes/releases/download/entrega-latest/entrega.pdf).
+O job falha se o artigo sair com menos de 8 ou mais de 12 páginas.
+
 Para atualizar o log das sessões do Claude Code antes de compilar, rode `/log-ia` dentro do Claude Code, ou
 `python3 -I .claude/skills/log-ia/export_log.py --autor <Nome>` na raiz.
 
