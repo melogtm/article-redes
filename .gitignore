@@ -16,6 +16,7 @@ REDES_EP1.pdf
 *.markdown.*
 _markdown_*/
 artigo/artigo.pdf
+entrega/entrega.pdf
 
 # Claude Code: configuração local de cada integrante
 .claude/settings.local.json
