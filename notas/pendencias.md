@@ -1,6 +1,6 @@
 # Pendências antes da entrega (situação em 16/11/2026)
 
-Meta interna: 23/11. Prazo: 07/12.
+Meta interna: 23/11. Prazo: 09/12.
 Cada pessoa lê a sua parte do artigo com os PDFs de `ep2_export/` abertos. Confira cada número no localizador citado,
 refaça as "contas nossas" e reescreva com as suas palavras o que não soar seu. Só apague um `\revisar{...}` depois de
 validar o trecho.
