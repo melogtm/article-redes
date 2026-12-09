@@ -1,0 +1,171 @@
+% Compilar com: latexmk -lualatex entrega.tex  (depois de compilar artigo/artigo.tex)
+\documentclass[11pt,a4paper]{article}
+\usepackage[brazil]{babel}
+\usepackage{fontspec}
+% Fallback para símbolos que o Latin Modern não tem (⌈ ⌉ ≤ → ✓ ...), comuns nos logs
+\directlua{luaotfload.add_fallback("simbolos", {"DejaVu Sans:mode=harf;", "DejaVu Sans Mono:mode=harf;", "FreeSerif:mode=harf;"})}
+\setmainfont{Latin Modern Roman}[RawFeature={fallback=simbolos}]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{pdfpages}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[pipeTables, tableCaptions, fencedCode, smartEllipses, hashEnumerators]{markdown}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{fvextra}  % quebra de linha nos blocos de código do log
+\fvset{breaklines=true, breakanywhere=true, fontsize=\small}
+% "####" vira título em bloco (o \paragraph padrão fica na mesma linha e cola na tabela seguinte)
+\markdownSetup{renderers={headingFour={\par\medskip\noindent\textbf{#1}\par\nopagebreak}}}
+% Tabelas do log: colunas de largura igual com quebra de linha, em vez de "l" (que estoura a margem)
+\makeatletter
+\def\markdownLaTeXReadAlignments#1{%
+  \advance\markdownLaTeXColumnCounter by 1\relax
+  \addto@hook\markdownLaTeXTableAlignment{>{\raggedright\arraybackslash\footnotesize}p{\dimexpr(\linewidth-2\tabcolsep*\markdownLaTeXColumnTotal)/\markdownLaTeXColumnTotal\relax}}%
+  \ifnum\markdownLaTeXColumnCounter<\markdownLaTeXColumnTotal\relax\else
+    \expandafter\@gobble
+  \fi\markdownLaTeXReadAlignments}
+\makeatother
+\newcommand{\revisar}[1]{\textcolor{red}{[REVISAR: #1]}}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\sloppy
+
+\begin{document}
+
+% ---------------- Capa (mesmo modelo do EP1) ----------------
+\begin{titlepage}
+\centering
+Universidade de São Paulo\\
+Escola de Artes, Ciências e Humanidades (EACH)
+\vspace*{\fill}
+
+{\LARGE\bfseries Exercício Prático 2\par}
+\vspace{0.6em}
+{\large Redes de Computadores\par}
+\vspace{0.6em}
+{\large Revisão crítica de literatura: lookup de rota por\\ \textit{longest prefix match}, TCAM e algoritmos\par}
+\vspace*{\fill}
+
+Gabriel Trigueiro Melo -- 15511832\\
+Ana Vitória Chaves Viana -- 12733869\\
+Diogo dos Santos da Rocha -- 13673281
+\vspace*{\fill}
+
+São Paulo\\
+\revisar{data da entrega}
+\end{titlepage}
+
+% ---------------- Parte I ----------------
+\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{../artigo/artigo.pdf}
+
+% ---------------- Parte II ----------------
+\clearpage
+\part*{Parte II: Log completo de conversas com a IA}
+\addcontentsline{toc}{part}{Parte II: Log completo de conversas com a IA}
+
+Este log reúne todas as conversas do grupo com a IA durante o trabalho, na ordem em que aconteceram.
+\begin{itemize}
+\item \textbf{31/10 e 01/11/2026, claude.ai:} os dois primeiros arquivos foram copiados sem alteração dos registros
+  feitos por Gabriel no Projeto ``EP 2 - Redes''. Lá as ações da IA (buscas, leitura de arquivos) aparecem
+  como linhas em itálico marcadas \emph{Ações da IA}.
+\item \textbf{A partir de 16/11/2026, Claude Code:} cada sessão foi exportada automaticamente do transcript
+  que o Claude Code grava (arquivo JSONL), pelo script \texttt{.claude/skills/log-ia/export\_log.py} do
+  repositório. Os prompts e as respostas em texto aparecem inteiros. As chamadas de ferramentas aparecem
+  resumidas em itálico, como \emph{Ações da IA}. Para cada subagente aparecem o pedido enviado e o relatório
+  devolvido; os que rodaram em segundo plano têm o relatório no ponto em que ele chegou à conversa. Quando o
+  transcript guardou uma fala só como resumo de uma linha, ela aparece marcada como \emph{(narração)}. Quando o
+  contexto da conversa encheu, o Claude Code gerou um resumo automático (em inglês) que passou a substituir as
+  mensagens anteriores para o modelo; esses resumos aparecem inteiros, identificados como tal, e não foram
+  digitados por ninguém do grupo.
+\item \textbf{Outras IAs (arquivos \texttt{ext\_*}):} conversas de integrantes com outras ferramentas, copiadas
+  inteiras da interface, com ferramenta, modelo, data e autor no cabeçalho.
+\item \textbf{O que não aparece:} as instruções internas do sistema, o raciocínio interno do modelo e a
+  saída bruta das ferramentas (conteúdo de arquivos e comandos).
+\end{itemize}
+
+\markdownInput{../logs/01_claude_ai_31_10_2026.md}
+\clearpage
+\markdownInput{../logs/02_correcoes_01_11_2026.md}
+\clearpage
+\input{../logs/sessoes.tex}
+
+% ---------------- Parte III ----------------
+\clearpage
+\part*{Parte III: Declaração de uso de IA}
+\addcontentsline{toc}{part}{Parte III: Declaração de uso de IA}
+
+\textbf{Modelos e ferramentas.} Cada integrante declara as IAs que usou:
+\begin{itemize}
+\item Gabriel: Claude Opus 5.5 (Anthropic, identificador \texttt{claude-opus-5-5}) pelo claude.ai, no Projeto ``EP 2 -
+  Redes'', em 31/10 e 01/11/2026 (dois primeiros arquivos da Parte II), e pelo Claude Code 2.1.325, a partir de
+  16/11/2026, rodando no repositório do trabalho (sessões exportadas automaticamente na Parte II);
+\item Ana: ChatGPT (OpenAI), em 09/12/2026, para auxiliar a conferência das tabelas e executar cálculos com os
+  valores apresentados nos artigos, especialmente nas Seções IV-A (Velocidade de lookup) e IV-C (Custo de
+  atualização), na Figura 1 e na Tabela V.
+  \revisar{informar o nome e a versão do modelo exibidos na interface utilizada}
+\item Diogo: \revisar{ferramenta, nome do modelo exibido na tela, datas; ou ``não usou IA''}
+\end{itemize}
+
+\textbf{Finalidade de cada uso.}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}p{6.2cm}}
+\hline
+Etapa & O que a IA fez & O que o grupo fez ou decidiu \\
+\hline
+Busca (31/10) & Sugeriu oito candidatos e dois de reserva, com link e DOI. & Baixou os PDFs. Descartou um candidato (classificação de pacotes, não LPM). \\
+Primeira leitura (31/10--01/11) & Comparou os PDFs com o que tinha afirmado e registrou as próprias correções. & Trocou o preprint do DXR e o relatório técnico do survey pelas versões publicadas. \\
+Organização (16/11) & Escreveu o \texttt{CLAUDE.md} com as regras do projeto, três agentes (leitor, verificador, revisor), a skill de exportação do log e o repositório git. & Definiu as regras (referência só com PDF, localizador da versão publicada, inferência marcada). \\
+Fichamento (16/11) & Sete agentes leitores, um por artigo, gravaram fichamentos com localizadores e reconferiram os números das conversas anteriores. & \revisar{quem leu quais fichamentos} \\
+Referências (16/11) & Montou o BibTeX a partir dos metadados oficiais dos DOIs (doi.org), conferidos contra os títulos dos PDFs. & \revisar{conferência do grupo} \\
+Tese e estrutura (16/11) & Propôs a tese e a estrutura. & Pediu para combinar a tese com a comparação ``quem ganha em cada cenário''; decidiu que a seção sobre IA no artigo seria curta. \\
+Rascunho (16/11) & Escreveu a primeira versão completa do artigo, com tabelas e a figura. & \revisar{o que cada integrante revisou e mudou} \\
+Estilo (16/11) & Aplicou a skill \textit{humanizer} para tirar vícios de texto de IA, sem mudar números nem citações. & \revisar{} \\
+Verificação (16/11) & Os agentes verificador e revisor conferiram números e localizadores contra os PDFs e leram o texto pelos critérios do enunciado; a IA corrigiu o que apontaram. & \revisar{} \\
+\LaTeX\ e log (16/11) & Preâmbulo IEEEtran, documento de entrega e o script que exporta as sessões do Claude Code. & \revisar{} \\
+Tabelas e cálculos (09/12) & Conferiu os valores e as unidades das tabelas, executou cálculos com os dados publicados e recalculou as razões de desempenho da Figura 1. Também preparou propostas de ajuste nas Seções IV-A e IV-C. & Ana solicitou a conferência das comparações de velocidade e atualização e a organização das observações para integração ao documento. \revisar{registrar quais propostas foram aceitas ou modificadas após a revisão de Ana} \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Erros da IA encontrados na verificação.} Tratar como evidência sobre LPM um artigo de classificação de
+pacotes; atribuir ao SAIL a estatística de distribuição de prefixos que ele cita de outros autores; usar números do
+preprint do DXR em vez da versão publicada; ler ``ms'' onde o PDF diz ``\textmu s'' (a extração de texto do PDF perde o
+símbolo); usar a numeração de seções do relatório técnico do survey; citar um limiar de ``880 mil rotas'' que não aparece
+em nenhum dos artigos; apresentar como causal (``daí'') uma relação que o Tree Bitmap não afirma; e citar o fator 7,98 do
+CoolCAMs sem dizer que ele vale só para uma das variantes. Na segunda rodada de verificação, o agente verificador achou
+mais três: apresentar os 21,8\% do Poptrie como pacotes que casam prefixos acima de /24, quando o número mede a
+profundidade da busca na árvore radix; ler como tamanho das tabelas de Shah e Gupta a linha ``Prefixes'' da Tab.~1, que
+é a soma de inserções e remoções; e cerca de quinze localizadores errados (seção ou página trocada), além de três
+inferências sem marca. O revisor crítico apontou vereditos sem apoio e comparações diretas entre plataformas
+diferentes. \revisar{acrescentar o que a revisão do grupo encontrar}
+
+\textbf{Uso do ChatGPT}
+Utilizei o ChatGPT como apoio para conferir as tabelas e executar cálculos com os valores apresentados nos artigos.
+Pedi a comparação dos números com as fontes, a verificação das unidades e o recálculo das razões de desempenho
+da Figura 1. Na Tabela V, a ferramenta auxiliou a distinguir médias por atualização de quantidades acumuladas
+ao longo dos traces e a identificar diferenças entre as condições dos testes.
+
+Esse uso se concentrou na conferência dos resultados publicados e na preparação de ajustes para as Seções IV-A
+e IV-C. Os cálculos executados foram derivações dos valores dos artigos, sem realização de novos benchmarks
+dos algoritmos.
+
+\textbf{O que é do grupo.} \revisar{escrever, com as palavras do grupo, o que cada integrante revisou, reescreveu ou
+decidiu, e o que foi aceito da IA sem mudança. Seja específico: seção, tipo de mudança, motivo.}
+
+\textbf{Participação de Ana.}
+Fiquei responsável pela análise da velocidade de lookup e do custo de atualização, incluindo as comparações entre Poptrie e SAIL e os resultados apresentados na Figura 1 e na Tabela V. 
+Durante essa etapa, utilizei o ChatGPT como ferramenta de apoio para conferir cálculos e unidades e esclarecer dúvidas sobre as métricas utilizadas nos artigos, 
+considerando as diferenças entre os experimentos e os limites dessas comparações.
+
+\textbf{Integridade do log.} O log da Parte II tem só interações reais, sem nenhuma omitida. As duas conversas do
+claude.ai foram copiadas como registradas, e as sessões do Claude Code foram exportadas sem edição dos arquivos que a
+ferramenta grava. As conversas com outras IAs (arquivos \texttt{ext\_*} da Parte II) foram copiadas inteiras da
+interface de cada ferramenta pelo próprio integrante, no dia da conversa. \revisar{confirmar ou retirar esta frase
+conforme o uso real de Ana e Diogo} O que a exportação deixa de fora (instruções internas, raciocínio do modelo, saída bruta das
+ferramentas) está descrito no início da Parte II.
+
+\end{document}
